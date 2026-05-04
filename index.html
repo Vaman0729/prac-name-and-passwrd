@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+        .form-box {
+            width: 300px;
+            margin: 100px auto;
+            background: white;
+            padding: 20px;
+            border: 2px solid black;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Login Form</h2>
+
+    <form onsubmit="return validateForm()">
+        Username:
+        <input type="text" id="username">
+        <div id="userError" class="error"></div>
+
+        Password:
+        <input type="password" id="password">
+        <div id="passError" class="error"></div>
+
+        <br>
+        <input type="submit" value="Login">
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    let valid = true;
+
+    // Username validation
+    if (user === "") {
+        document.getElementById("userError").innerHTML = "Username required";
+        valid = false;
+    } else {
+        document.getElementById("userError").innerHTML = "";
+    }
+
+    // Password validation
+    if (pass.length < 6) {
+        document.getElementById("passError").innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    } else {
+        document.getElementById("passError").innerHTML = "";
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
